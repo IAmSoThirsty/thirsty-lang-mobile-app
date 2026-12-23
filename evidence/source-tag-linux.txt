@@ -1,0 +1,65 @@
+Run profile: linux-reference-source-tag
+Host: Linux x86_64 / Python 3.12.16 / Node 24.24.0
+Candidate distribution: tl-pocket-notes 0.1.0
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source release revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+Mobile viewport fixture: Chromium Headless Shell 156.0.8078.129 / Playwright 1.62.1
+Chromium executable SHA-256: 051958040909e20447c5eecd2309516b6004ff2581da5827a8d5d0024f26ce1a
+
+Integration checks:
+PASS PROD.POCKET.CLI-DEMO
+PASS PROD.POCKET.PORTABLE-RESTART-CONFLICT
+PASS PROD.POCKET.CHROMIUM-MOBILE-VIEWPORT
+PASS PROD.POCKET.IDENTITY-AND-READ-ONLY
+PASS PROD.POCKET.PERMISSIONS
+PASS PROD.POCKET.WIRE-AND-DRAFT-COLLISION
+PASS PROD.POCKET.AUDIT-ROLLS-BACK
+PASS PROD.POCKET.RUNTIME-DENIAL-AND-REGISTRATION
+PASS PROD.POCKET.PLATFORM-CONFIG-SCOPE
+PASS PROD.POCKET.ASSET-HOST
+10/10 passed
+
+Selected frozen cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.TARL.DENY-VERDICT
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Reviewed file SHA-256:
+f7df2f794de4dc828946dd00e14153a9a0df0a3408c923e8413f32b8ce880619  .gitignore
+aad9112dc9354e452ec2bead916ad0d0071261aaf9ab1faef255b0304ad2765e  LICENSE
+419595cab6a2b9f4bd980ca9208c15ebaadcbdb21fe23c9becee0ce5b0b840f9  README.md
+c9a59b1cbda73034599130d672187403bbf5a8fd7e166aebc4ec9886a42faf89  contracts/host-adapter.schema.json
+1c32cf979d2082c1819f08c52b5dcd7dfbe3654183d8500e1371b081a6c681d1  contracts/sync.md
+1197f4d5f02344401c081e1e13eaccfc13fe304ec2e0fdc7470fa5b189e898af  feature-ledger.json
+e62bb7ace6f673cdbb7daa591d2da0eacb23d48944e88bb513a00c1b345d7e45  native/android/app/build.gradle
+5eb6dac2d16af0448f44479b721547aa69242092cbfe7d1a3f40b5339affbfaa  native/android/app/src/main/AndroidManifest.xml
+044ac5a8e34603d2e4c022a0ed9f6fd416629b5960576dcd6fcb73fd465255ce  native/android/app/src/main/java/software/thirsty/pocket/PocketActivity.java
+26506eaf207f0e2afcc46c744a6387f89b528a2db0f72fc98e1326d824ab5a64  native/android/app/src/main/res/xml/network_security_config.xml
+c3c0cf04da0fc239f391c774554d97d890018ab6e37e87cc62f6070d0c8c9909  native/android/build.gradle
+5c00ac5df23c7f00fc4e8b7df15f20b52bf6fd2b2d98339f8371ee885efc6f2f  native/android/gradle.properties
+0ff5d3d13dbeea1fae790b3696867dc8e2aa8bfe809a575ca91f77e5df65edba  native/android/settings.gradle
+78c4f18bbe4946dc7f3fa4cb93729ad36f1ff81edceea361a83b6d19bba3c2cf  native/ios/Pocket/Info.plist
+1ab1892c94fd5ab5a4513fcc8fcb1c6ae865de885f677f7ddf86455397d5b602  native/ios/Pocket/PocketApp.swift
+d0561b13d9d9eb22ade1d0990b0e963657ff0bea2ed39d60783a1d887f3204c1  native/ios/project.yml
+3f122cb1f563eb46a761e646dad137d515eafe906fa547ab1ee2853e0daffddb  native/make-ios-assets.py
+d118de49706e0a29b22b8e0e5fd51cf62df295c8631e263ac7fe7546d43a8c42  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_pocket/__init__.py
+8eb12b3ad969637ce0da2664aa054eabbaaa3987ddcbf25259d6e49424faeeed  src/tl_pocket/assets/app.css
+fb8457382845b795a667c27077d7d929113c0866ebd63d18586961e9311f839c  src/tl_pocket/assets/app.mjs
+9dc8ef244e665e5ddb05c91b07faf33b3942da0bcb04f2c6fb8bc6dbf8b9f7e8  src/tl_pocket/assets/core.mjs
+25248a1e664eed7a19f46f5e0de5100de7bb2a4c01c25cd3b835bfef446c0504  src/tl_pocket/assets/index.html
+665290348aa370256edc828c334c95c001fa64a94bdeeefa8056fc785ee09dd4  src/tl_pocket/cli.py
+0cce1eaf6ec36ef275a713c4a5f937229c42d77ed2f9dfbb3c33cb9b5735c725  src/tl_pocket/service.py
+a43fa931bb6a7550fb78d0e5b5f77ecc95f65dce66efec91c63596a317ed80ad  src/tl_pocket/sync.tarl
+66d2a229da2c3a727c3f65a4bf740ce1d54607ef21e2a1c626f06ba8441e3565  src/tl_pocket/sync.thirsty
+01d3c36fe80e4b3a1b148917ecf3c32f7ba5087fc1f28645e3ff82d9475c80d9  tests/browser.cjs
+5258331acb0ed8a8fa1c3a61a6db8964e2c0ed1209ff609051eea5112c8f51c0  tests/model.mjs
+6ff29200b8a056f5a63be06cd9b628829dbaf573a5355a8ce8ecd35f9fb36035  tests/verify.py
+
+Scope: real Chromium responsive browser profile, Node file-backed sync state, and real Thirsty-Lang/SQLite loopback effects.
+Android manifest/network config and iOS plist/asset bundling verified statically only.
+Unavailable on this Linux host: Android SDK/build+emulator tools and Swift/Xcode/iOS Simulator.
+No Android APK, IPA, platform-native run, device permission prompt, sensor or remote deployment was tested.

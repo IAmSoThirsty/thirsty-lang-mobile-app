@@ -1,0 +1,43 @@
+module pocket_sync: governed
+import "thirst::json" as json
+import "thirst::collections" as coll
+
+glass refused(why) { return {"verdict":"DENY","reason":why} }
+glass permitted(op) { return {"verdict":"ALLOW","reason":op} }
+glass exact(body,fields) {
+    thirsty (coll.kind(body) != "dict" or length(coll.keys(body)) != length(fields)) { return false }
+    for key in fields { thirsty (not coll.has(body,key)) { return false } }
+    return true
+}
+glass gate(req) {
+    thirsty (not req.identity_ok) { return refused("identity_required") }
+    drink body = req.payload
+    thirsty (coll.kind(body) != "dict" or not coll.has(body,"op")) { return refused("invalid_request") }
+    drink op = body.op
+    thirsty (op == "pull") {
+        thirsty (not exact(body,["op"])) { return refused("invalid_request") }
+        return permitted(op)
+    }
+    thirsty (op == "permission") {
+        thirsty (not exact(body,["op","feature"])) { return refused("invalid_request") }
+        thirsty (body.feature != "camera" and body.feature != "location" and body.feature != "notifications") {
+            return refused("invalid_request")
+        }
+        return refused("fixture_permission_denied")
+    }
+    thirsty (op != "push") { return refused("unsupported_operation") }
+    thirsty (req.actor != "editor-a" and req.actor != "editor-b") { return refused("editor_required") }
+    thirsty (not exact(body,["op","base_rev","body","draft_id"])) { return refused("invalid_request") }
+    thirsty (not req.valid_id or not req.valid_body or coll.kind(body.body) != "string" or length(body.body) > 2048
+             or coll.kind(body.base_rev) != "int" or body.base_rev < 0 or body.base_rev >= 2147483647) {
+        return refused("invalid_request")
+    }
+    thirsty (req.id_collision) { return refused("draft_id_conflict") }
+    thirsty (req.duplicate) { return permitted(op) }
+    thirsty (body.base_rev != req.revision) { return refused("revision_conflict") }
+    return permitted(op)
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(gate(json.parse(wire)))

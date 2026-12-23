@@ -1,0 +1,801 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Executable loopback sync demo",
+    "contract": "The packaged CLI runs a real approved-write, stale draft and permission-refusal sequence.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.CLI-DEMO",
+        "expected": "The actual loopback demo commits revision 1, reports conflict, resolves to revision 2 and refuses camera.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Portable offline draft, conflict and retry",
+    "contract": "The shared state machine reads storage after restart, persists conflicts, and never overwrites or retries ambiguously.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.PORTABLE-RESTART-CONFLICT",
+        "expected": "Real file-backed state restart, both resolution branches, actual server idempotency after lost response, and refusal preserve three committed versions.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Mobile-viewport browser UI",
+    "contract": "Real Chromium at 390 CSS pixels exercises the same responsive app source.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.CHROMIUM-MOBILE-VIEWPORT",
+        "expected": "Save disconnected, reopen browser profile, sync the restored note, prove credential not written and display permission refusal.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Fixture identity and reader isolation",
+    "contract": "Native policy refuses an invalid actor credential and prevents a reader from writing.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.IDENTITY-AND-READ-ONLY",
+        "expected": "Wrong identity and read-only push are denied with no audit insert or shared mutation.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Permission refusal fixtures",
+    "contract": "Do not access device camera, notifications, or location. All fixture policy requests fail closed.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.PERMISSIONS",
+        "expected": "All three requests are refused by the exact pinned runtime; the note does not change.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Bounded wire and idempotent draft commit",
+    "contract": "Reject malformed/oversize inputs, strictly type the revision, and de-duplicate only equal drafts for the same identity.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.WIRE-AND-DRAFT-COLLISION",
+        "expected": "Duplicate field and oversize input fail; exact duplicate has no second effect; different input reusing ID is rejected.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Atomic audit and rollback",
+    "contract": "Audit, note and idempotency proof are committed together at the effect boundary.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.AUDIT-ROLLS-BACK",
+        "expected": "Forced SQLite effect failure rolls back both note state and metadata.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Mandatory Thirsty-Lang gate and HAP-1 profile",
+    "contract": "A failure to return a native decision is a refusal.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.RUNTIME-DENIAL-AND-REGISTRATION",
+        "expected": "A changed TARL stdout restriction prevents any note effect; host registration validates.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Platform configuration and iOS bundle wiring",
+    "contract": "Android manifest, scoped loopback network config and iOS plist exist; classic UI asset bundle is generated and syntax checked.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.PLATFORM-CONFIG-SCOPE",
+        "expected": "Parse both platform configs and generate executable JavaScript assets. This does not compile or run native code.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Bounded local UI and endpoint",
+    "contract": "Trusted allowlisted static UI is served from the canonical loopback host with a CSP.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.ASSET-HOST",
+        "expected": "An exact loopback request gets the app page and a nonlocal Host is refused.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0011",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Android build, install and app restart",
+    "contract": "Android Java shell source and Gradle configuration exist. No Android SDK, Android emulator or physical device was available. APK and lifecycle behavior are not verified.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.ANDROID-SMOKE",
+        "expected": "Do not claim this capability before actual implementation and the matching platform acceptance test.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-platform-or-capability",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0012",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "iOS build, install and app restart",
+    "contract": "iOS SwiftUI/WKWebView shell and XcodeGen config exist. No Xcode, iOS simulator or physical device was available. IPA and lifecycle behavior are not verified.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.IOS-SMOKE",
+        "expected": "Do not claim this capability before actual implementation and the matching platform acceptance test.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-platform-or-capability",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0013",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Native widget toolkit",
+    "contract": "The supplied shells host the responsive shared WebView UI, not a fully independent native component framework.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.NATIVE-UI",
+        "expected": "Do not claim this capability before actual implementation and the matching platform acceptance test.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-platform-or-capability",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0014",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Camera capture and media",
+    "contract": "The fixture refuses permission and does not implement camera/media capture or OS permission negotiation.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.MEDIA",
+        "expected": "Do not claim this capability before actual implementation and the matching platform acceptance test.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-platform-or-capability",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0015",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Geolocation and maps",
+    "contract": "The fixture refuses permission and does not implement device location, map tiles or corresponding OS permission flow.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.LOCATION",
+        "expected": "Do not claim this capability before actual implementation and the matching platform acceptance test.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-platform-or-capability",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0016",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Push notifications",
+    "contract": "The fixture refuses permission and does not implement OS push registration, provider delivery or physical notification tests.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.PUSH",
+        "expected": "Do not claim this capability before actual implementation and the matching platform acceptance test.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-platform-or-capability",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MOBILEAPP-0017",
+    "repository": "IAmSoThirsty/thirsty-lang-mobile-app",
+    "owner": "Thirsty",
+    "title": "Production networking and auth",
+    "contract": "Loopback transport and synthetic identities only. Production TLS, external auth, provider integration and remote storage are not implemented or verified.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "aa163b5da12332fe04769b1989a6c9dd3e5757d9",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/sync.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.POCKET.PRODUCTION",
+        "expected": "Do not claim this capability before actual implementation and the matching platform acceptance test.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-platform-or-capability",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

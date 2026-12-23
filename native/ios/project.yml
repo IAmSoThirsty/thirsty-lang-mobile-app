@@ -1,0 +1,22 @@
+name: Pocket
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Pocket:
+    type: application
+    platform: iOS
+    sources:
+      - path: Pocket
+        excludes: [Info.plist, Resources]
+      - path: Pocket/Resources
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: software.thirsty.pocket
+        INFOPLIST_FILE: Pocket/Info.plist
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1,2"

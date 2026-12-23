@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.gradle/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+native/ios/Pocket.xcodeproj/
+native/ios/Pocket/Resources/

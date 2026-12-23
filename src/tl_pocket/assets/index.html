@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Pocket Notes | Thirsty-Lang</title>
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+<h1>Pocket Notes</h1>
+<p>Save a draft offline. Sync with the local fixture when it is available.</p>
+<p id="status" role="status" aria-live="polite">Opening local state…</p>
+<label for="body">Note</label>
+<textarea id="body" maxlength="2048" rows="8" disabled></textarea>
+<div class="actions">
+<button id="save" type="button" disabled>Save draft</button>
+<button id="sync" type="button" disabled>Sync</button>
+</div>
+<fieldset>
+<legend>Local fixture identity</legend>
+<label for="identity">Identity</label>
+<select id="identity"><option>editor-a</option><option>editor-b</option><option>reader</option></select>
+<label for="pass">Fixture token</label>
+<input id="pass" type="password" autocomplete="off" spellcheck="false">
+</fieldset>
+<section id="conflict" hidden aria-labelledby="conflict-title">
+<h2 id="conflict-title">Resolve conflict</h2>
+<p id="remote-body"></p>
+<div class="actions">
+<button id="keep" type="button">Keep my draft</button>
+<button id="server-copy" type="button">Use server version</button>
+</div>
+</section>
+<section aria-labelledby="permissions-title">
+<h2 id="permissions-title">Fixture permissions</h2>
+<div class="actions">
+<button type="button" data-feature="camera">Camera</button>
+<button type="button" data-feature="location">Location</button>
+<button type="button" data-feature="notifications">Notifications</button>
+</div>
+</section>
+</main>
+</body>
+</html>

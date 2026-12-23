@@ -1,0 +1,14 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
+body { margin: 0; }
+main { max-width: 36rem; margin: auto; padding: 1.25rem; }
+h1, h2 { line-height: 1.15; }
+textarea, input, select, button { font: inherit; box-sizing: border-box; }
+textarea { display: block; width: 100%; resize: vertical; }
+label { display: block; font-weight: 600; }
+fieldset { margin: 1rem 0; }
+input, select { display: block; max-width: 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .65rem 0; }
+button { padding: .55rem .8rem; min-height: 2.75rem; }
+#status { min-height: 2rem; font-weight: 600; }
+#remote-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
